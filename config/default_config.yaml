@@ -1,0 +1,116 @@
+# Default configuration for Bio-Signal Interface System
+
+# Bio-Signal Preprocessing Configuration
+preprocessing:
+  # Bandpass filter settings
+  lowcut_freq: 10.0  # Hz - Remove frequencies below this
+  highcut_freq: 200.0  # Hz - Remove frequencies above this
+  
+  # Notch filter settings
+  notch_freq: 50.0  # Hz - Remove power line interference (50 or 60 Hz)
+  quality_factor: 30.0  # Higher = narrower notch
+  
+  # Wavelet denoising settings
+  wavelet_type: 'db4'  # Daubechies 4 wavelet
+  decomposition_level: 3  # Number of decomposition levels
+  
+  # Normalization
+  normalization_method: 'zscore'  # 'zscore' or 'minmax'
+
+# Neuro-Adaptive Control Configuration
+neuro_adaptive:
+  # Network architecture
+  input_size: 15  # Number of input features
+  hidden_size: 64  # Hidden layer neurons
+  output_size: 5  # Number of control outputs
+  
+  # Training parameters
+  learning_rate: 0.001
+  buffer_capacity: 1000  # Replay buffer size
+  replay_ratio: 0.5  # Ratio of replay to new data
+  
+  # Adaptation settings
+  online_epochs: 5  # Epochs for continual learning
+  domain_adaptation_steps: 10
+
+# Sensory Feedback Encoding Configuration
+sensory_feedback:
+  # VAE settings
+  input_dim: 100  # Number of sensors
+  latent_dim: 10  # Compressed dimension
+  vae_learning_rate: 0.001
+  vae_epochs: 20
+  vae_batch_size: 32
+  
+  # Spike encoding settings
+  spike_threshold: 0.3  # Minimum signal for spikes
+  max_spike_rate: 100.0  # Maximum Hz
+  time_step: 0.001  # 1ms resolution
+  
+  # Temperature encoding
+  temp_min: 20.0  # °C
+  temp_max: 45.0  # °C
+
+# Intent Inference Configuration
+intent_inference:
+  # Model settings
+  model_type: 'lstm'  # 'lstm' or 'tcn'
+  input_size: 15  # Features per time step
+  sequence_length: 100  # Time steps
+  num_classes: 5  # Number of intent classes
+  
+  # LSTM settings
+  lstm_hidden_size: 64
+  lstm_num_layers: 2
+  
+  # Training settings
+  learning_rate: 0.001
+  batch_size: 32
+  num_epochs: 10
+
+# Adaptive Control Configuration
+adaptive_control:
+  # PID controller settings
+  kp: 1.0  # Proportional gain
+  ki: 0.1  # Integral gain
+  kd: 0.05  # Derivative gain
+  output_min: -1.0  # Minimum control output
+  output_max: 1.0  # Maximum control output
+  
+  # Neural controller settings
+  state_dim: 4  # [position, velocity, target, error]
+  action_dim: 1  # Control output dimension
+  neural_learning_rate: 0.001
+  
+  # Control mode
+  default_mode: 'pid'  # 'pid', 'neural', or 'blend'
+  
+  # Stability monitoring
+  max_error_threshold: 10.0  # For boundedness check
+  oscillation_threshold: 0.3  # Zero crossing rate
+
+# Data Generation Settings
+data_generation:
+  # EMG signal generation
+  emg_duration: 5.0  # seconds
+  emg_sampling_rate: 1000.0  # Hz
+  emg_noise_level: 0.2
+  
+  # EEG signal generation
+  eeg_duration: 5.0  # seconds
+  eeg_sampling_rate: 256.0  # Hz
+  eeg_noise_level: 0.05
+  
+  # Intent dataset generation
+  intent_n_samples: 500
+  intent_sequence_length: 100
+  intent_n_features: 15
+  intent_n_classes: 5
+
+# Visualization Settings
+visualization:
+  figure_width: 12
+  figure_height: 6
+  line_width: 1
+  grid_alpha: 0.3
+  color_scheme: 'viridis'
